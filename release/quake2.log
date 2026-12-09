@@ -511,8 +511,8 @@ C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\net_wins.c(154,1): warn
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\net_wins.c(124,1): warning C4715: 'NET_CompareAdr': not all control paths return a value
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\net_wins.c(427,1): warning C4701: potentially uninitialized local variable 'net_socket' used
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\client\menu.c(3580,1): warning C4715: 'PlayerConfig_ScanDirectories': not all control paths return a value
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\in_win.c(520,1): warning C4701: potentially uninitialized local variable 'mmr' used
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\in_win.c(574,1): warning C4715: 'RawValuePointer': not all control paths return a value
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\in_win.c(520,1): warning C4701: potentially uninitialized local variable 'mmr' used
   Compiling...
   sv_main.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\server\sv_main.c(118,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
