@@ -1336,6 +1336,45 @@ void Pmove (pmove_t *pmove)
 
 		PM_Friction ();
 
+		//DASH
+		if (pm->cmd.buttons & 4)
+		{
+			float ddir;
+
+			ddir = pm->viewangles[YAW];
+
+			// Backward
+			if (pm->cmd.forwardmove < 0)
+				ddir += 180;
+
+			// Sideways and diagonal directions
+			if (pm->cmd.sidemove > 0)
+			{
+				if (pm->cmd.forwardmove > 0)
+					ddir -= 45;
+				else if (pm->cmd.forwardmove < 0)
+					ddir += 45;
+				else
+					ddir -= 90;
+			}
+			else if (pm->cmd.sidemove < 0)
+			{
+				if (pm->cmd.forwardmove > 0)
+					ddir += 45;
+				else if (pm->cmd.forwardmove < 0)
+					ddir -= 45;
+				else
+					ddir += 90;
+			}
+
+			// Convert degrees to radians
+			ddir *= M_PI / 180.0;
+
+			// Apply dash velocity
+			pml.velocity[0] = cos(ddir) * 900;
+			pml.velocity[1] = sin(ddir) * 900;
+		}
+
 		if (pm->waterlevel >= 2)
 			PM_WaterMove ();
 		else {

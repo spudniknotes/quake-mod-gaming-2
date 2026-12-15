@@ -199,7 +199,9 @@ C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_turret.c(278,98): warn
   g_utils.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_utils.c(396,9): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_weapon.c
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(455,68): warning C4100: 'plane': unreferenced formal parameter
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(310,9): warning C4101: 'dirk': unreferenced local variable
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(309,6): warning C4101: 'i': unreferenced local variable
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(467,68): warning C4100: 'plane': unreferenced formal parameter
   m_actor.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\m_actor.c(230,65): warning C4100: 'damage': unreferenced formal parameter
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\m_actor.c(230,55): warning C4100: 'kick': unreferenced formal parameter
@@ -432,4 +434,4 @@ C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\q_shared.c(1334,11): war
   Generating Code...
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\p_hud.c(423): warning C4701: potentially uninitialized local variable 'cells' used
      Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp
-  game.vcxproj -> C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\release\gamex86.dll
+  game.vcxproj -> C:\Users\Lemon\Desktop\quake2\mod\gamex86.dll

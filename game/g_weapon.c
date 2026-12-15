@@ -306,6 +306,8 @@ Fires a single blaster bolt.  Used by the blaster and hyper blaster.
 void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *surf)
 {
 	int		mod;
+	int i;
+	vec3_t dirk;
 
 	if (other == self->owner)
 		return;
@@ -318,6 +320,16 @@ void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *
 
 	if (self->owner->client)
 		PlayerNoise(self->owner, self->s.origin, PNOISE_IMPACT);
+
+	/*for (i = 0; i < 5; i++) {
+		dirk[0] = crandom();
+		dirk[1] = crandom();
+		dirk[2] = crandom();
+
+		VectorNormalize(dirk);
+
+		fire_rocket(self->owner, self->s.origin, dirk, 100, 700, 50, 100);
+	}*/
 
 	if (other->takedamage)
 	{

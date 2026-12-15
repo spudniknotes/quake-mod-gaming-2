@@ -59,6 +59,7 @@ kbutton_t	in_left, in_right, in_forward, in_back;
 kbutton_t	in_lookup, in_lookdown, in_moveleft, in_moveright;
 kbutton_t	in_strafe, in_speed, in_use, in_attack;
 kbutton_t	in_up, in_down;
+kbutton_t	in_dash;
 
 int			in_impulse;
 
@@ -172,6 +173,9 @@ void IN_AttackUp(void) {KeyUp(&in_attack);}
 
 void IN_UseDown (void) {KeyDown(&in_use);}
 void IN_UseUp (void) {KeyUp(&in_use);}
+
+void IN_DashDown(void) {KeyDown(&in_dash);}
+void IN_DashUp(void) {KeyUp(&in_dash);}
 
 void IN_Impulse (void) {in_impulse=atoi(Cmd_Argv(1));}
 
@@ -346,6 +350,10 @@ void CL_FinishMove (usercmd_t *cmd)
 	if (anykeydown && cls.key_dest == key_game)
 		cmd->buttons |= BUTTON_ANY;
 
+	if (in_dash.state & 2)
+		cmd->buttons |= 4;
+	in_dash.state &= ~2;
+
 	// send milliseconds of time to apply the move
 	ms = cls.frametime * 1000;
 	if (ms > 250)
@@ -439,6 +447,8 @@ void CL_InitInput (void)
 	Cmd_AddCommand ("impulse", IN_Impulse);
 	Cmd_AddCommand ("+klook", IN_KLookDown);
 	Cmd_AddCommand ("-klook", IN_KLookUp);
+	Cmd_AddCommand ("+dash", IN_DashDown);
+	Cmd_AddCommand ("-dash", IN_DashUp);
 
 	cl_nodelta = Cvar_Get ("cl_nodelta", "0", 0);
 }

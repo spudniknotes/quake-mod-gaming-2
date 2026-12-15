@@ -211,7 +211,7 @@ C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\conproc.c(116,1): warni
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\conproc.c(116,1): warning C4701: potentially uninitialized local variable 'heventChild' used
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\win32\conproc.c(116,1): warning C4703: potentially uninitialized local pointer variable 'heventChild' used
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\client\cl_tent.c(1565,1): warning C4701: potentially uninitialized local variable 'framenum' used
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\client\cl_input.c(479,1): warning C4700: uninitialized local variable 'buf' used
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\client\cl_input.c(489,1): warning C4700: uninitialized local variable 'buf' used
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\client\cl_fx.c(2228,1): warning C4701: potentially uninitialized local variable 'time' used
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\client\cl_ents.c(494,1): warning C4701: potentially uninitialized local variable 'oldstate' used
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\client\cl_ents.c(494,1): warning C4703: potentially uninitialized local pointer variable 'oldstate' used
