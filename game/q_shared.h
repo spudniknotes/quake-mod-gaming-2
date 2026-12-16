@@ -502,6 +502,7 @@ typedef struct
 //
 #define	BUTTON_ATTACK		1
 #define	BUTTON_USE			2
+#define BUTTON_PUNCH		8
 #define	BUTTON_ANY			128			// any key whatsoever
 
 
@@ -514,7 +515,6 @@ typedef struct usercmd_s
 	short	forwardmove, sidemove, upmove;
 	byte	impulse;		// remove?
 	byte	lightlevel;		// light level the player is standing on
-	//byte	dash;
 
 } usercmd_t;
 

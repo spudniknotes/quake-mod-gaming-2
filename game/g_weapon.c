@@ -124,6 +124,29 @@ qboolean fire_hit (edict_t *self, vec3_t aim, int damage, int kick)
 }
 
 
+//PUNCH STUFF MAN IDK
+void fire_fist(edict_t *self)
+{
+	trace_t tr;
+	vec3_t start;
+	vec3_t end;
+	vec3_t forward;
+
+	AngleVectors(self->client->v_angle, forward, NULL, NULL);
+	VectorCopy(self->s.origin, start);
+	VectorNormalize(forward);
+
+	VectorMA(start, 50, forward, end);
+
+	tr = gi.trace(start, NULL, NULL, end, self, MASK_SHOT);
+	
+	if ((tr.ent != self) && (tr.ent->takedamage)) 
+	{
+		T_Damage(tr.ent, self, self, forward, tr.endpos, tr.plane.normal, 50, 100, 0, MOD_HIT);
+	}
+}
+
+
 /*
 =================
 fire_lead
@@ -277,6 +300,7 @@ pistols, rifles, etc....
 void fire_bullet (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int kick, int hspread, int vspread, int mod)
 {
 	fire_lead (self, start, aimdir, damage, kick, TE_GUNSHOT, hspread, vspread, mod);
+
 }
 
 
@@ -360,6 +384,10 @@ void fire_blaster (edict_t *self, vec3_t start, vec3_t dir, int damage, int spee
 	trace_t	tr;
 
 	VectorNormalize (dir);
+
+	if (self->svflags & SVF_MONSTER)
+		speed *= 0.25;
+
 
 	bolt = G_Spawn();
 	bolt->svflags = SVF_DEADMONSTER;

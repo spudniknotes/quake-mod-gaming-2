@@ -1343,11 +1343,9 @@ void Pmove (pmove_t *pmove)
 
 			ddir = pm->viewangles[YAW];
 
-			// Backward
 			if (pm->cmd.forwardmove < 0)
 				ddir += 180;
 
-			// Sideways and diagonal directions
 			if (pm->cmd.sidemove > 0)
 			{
 				if (pm->cmd.forwardmove > 0)
@@ -1367,12 +1365,10 @@ void Pmove (pmove_t *pmove)
 					ddir += 90;
 			}
 
-			// Convert degrees to radians
 			ddir *= M_PI / 180.0;
 
-			// Apply dash velocity
-			pml.velocity[0] = cos(ddir) * 900;
-			pml.velocity[1] = sin(ddir) * 900;
+			pml.velocity[0] = cos(ddir) * 700;
+			pml.velocity[1] = sin(ddir) * 700;
 		}
 
 		if (pm->waterlevel >= 2)

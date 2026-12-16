@@ -199,9 +199,9 @@ C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_turret.c(278,98): warn
   g_utils.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_utils.c(396,9): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_weapon.c
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(310,9): warning C4101: 'dirk': unreferenced local variable
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(309,6): warning C4101: 'i': unreferenced local variable
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(467,68): warning C4100: 'plane': unreferenced formal parameter
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(334,9): warning C4101: 'dirk': unreferenced local variable
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(333,6): warning C4101: 'i': unreferenced local variable
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(495,68): warning C4100: 'plane': unreferenced formal parameter
   m_actor.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\m_actor.c(230,65): warning C4100: 'damage': unreferenced formal parameter
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\m_actor.c(230,55): warning C4100: 'kick': unreferenced formal parameter
@@ -407,6 +407,7 @@ C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\p_hud.c(245,10): warning
   p_view.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\p_view.c(42,27): warning C4100: 'angles': unreferenced formal parameter
   p_weapon.c
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\p_weapon.c(541,25): warning C4100: 'ent': unreferenced formal parameter
   q_shared.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\q_shared.c(266,40): warning C4100: 'f': unreferenced formal parameter
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\q_shared.c(312,8): warning C4459: declaration of 'i' hides global declaration

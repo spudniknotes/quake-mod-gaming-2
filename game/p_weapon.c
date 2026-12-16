@@ -288,6 +288,13 @@ void Think_Weapon (edict_t *ent)
 		ChangeWeapon (ent);
 	}
 
+	//check punch button
+	if (ent->client->latched_buttons & BUTTON_PUNCH)
+	{
+		ent->client->latched_buttons &= ~BUTTON_PUNCH;
+		fire_fist(ent);
+	}
+
 	// call active weapon think routine
 	if (ent->client->pers.weapon && ent->client->pers.weapon->weaponthink)
 	{
@@ -530,6 +537,11 @@ void Weapon_Generic (edict_t *ent, int FRAME_ACTIVATE_LAST, int FRAME_FIRE_LAST,
 	}
 }
 
+//PUNCH oihuefwhiwefjoiwef
+void fist_fire(edict_t* ent)
+{
+	return;
+}
 
 /*
 ======================================================================
