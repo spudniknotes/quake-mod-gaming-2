@@ -567,6 +567,12 @@ void M_Menu_Main_f (void);
 void M_ForceMenuOff (void);
 void M_AddToServerList (netadr_t adr, char *info);
 
+//welcome menu
+void M_Welcome_f(void);
+
+//help
+void M_Help_f(void);
+
 //
 // cl_inv.c
 //

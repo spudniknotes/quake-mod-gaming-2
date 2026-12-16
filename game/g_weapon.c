@@ -151,13 +151,11 @@ void fire_fist(edict_t *self)
 
 		self->client->punch_hit = level.time + 0.2;
 
-		self->health += 20;
+		self->health += 10;
 
 		if (self->health > self->max_health)
 			self->health = self->max_health;
 	}
-
-
 }
 
 

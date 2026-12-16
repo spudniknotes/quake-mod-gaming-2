@@ -1266,15 +1266,13 @@ void Weapon_Shotgun (edict_t *ent)
 	static int	pause_frames[]	= {22, 28, 34, 0};
 	static int	fire_frames[]	= {8, 9, 0};
 
-	// Right mouse button is currently held.
+	//alt fire section
 	if (ent->client->buttons & BUTTON_ALT_ATTACK)
 	{
-		// Clear the press latch so it isn't mistaken for a release.
 		ent->client->latched_buttons &= ~BUTTON_ALT_ATTACK;
 		return;
 	}
 
-	// Right mouse button was released.
 	if (ent->client->latched_buttons & BUTTON_ALT_ATTACK)
 	{
 		ent->client->latched_buttons &= ~BUTTON_ALT_ATTACK;
@@ -1284,7 +1282,6 @@ void Weapon_Shotgun (edict_t *ent)
 			weapon_alt_fire(ent);
 			ent->client->next_shotgun_alt = level.time + 1.0;
 		}
-
 		return;
 	}
 

@@ -26,6 +26,9 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 static int	m_main_cursor;
 
+//welcome checker
+qboolean welc = true;
+
 #define NUM_CURSOR_FRAMES 15
 
 static char *menu_in_sound		= "misc/menu1.wav";
@@ -488,6 +491,79 @@ const char *M_Main_Key (int key)
 void M_Menu_Main_f (void)
 {
 	M_PushMenu (M_Main_Draw, M_Main_Key);
+	if (welc)
+	{
+		M_Welcome_f();
+		welc = false;
+	}
+}
+
+//welcome home bozo
+void M_Welcome_Draw (void)
+{
+	int x, y, w, h;
+
+	w = 500;
+	h = 250;
+
+	x = (viddef.width - w) / 2;
+	y = (viddef.height - h) / 2;
+
+	re.DrawFill(x, y, w, h, 0);
+
+	M_PrintWhite(40, 60, "ULTRAKILL MOD");
+	M_PrintWhite(40, 90, "its very janky and incomplete");
+	M_PrintWhite(40, 120, "press enter or esc to close");
+	M_PrintWhite(40, 150, "help screen assecible through pressing h");
+	M_PrintWhite(40, 170, "bahaha");
+}
+
+void *M_Welcome_Key(int key)
+{
+	if (key == K_ENTER)
+		M_PopMenu();
+
+	return Default_MenuKey(NULL, key);
+}
+
+void M_Welcome_f(void)
+{
+	M_PushMenu (M_Welcome_Draw, M_Welcome_Key);
+}
+
+
+//help screen
+void M_Help_Draw(void)
+{
+	int x, y, w, h;
+
+	w = 800;
+	h = 400;
+
+	x = (viddef.width - w) / 2;
+	y = (viddef.height - h) / 2;
+
+	re.DrawFill(x, y, w, h, 0);
+
+	M_PrintWhite(40, 30, "Help Screen");
+	M_PrintWhite(-10, 90, "bind names - bind [key] [bind name]");
+	M_PrintWhite(-30, 110, "+dash");
+	M_PrintWhite(-30, 130, "+punch");
+	M_PrintWhite(-30, 150, "+altattack");
+	M_PrintWhite(40, 210, "esc or enter to close");
+}
+
+void* M_Help_Key(int key)
+{
+	if (key == K_ENTER)
+		M_PopMenu();
+
+	return Default_MenuKey(NULL, key);
+}
+
+void M_Help_f(void)
+{
+	M_PushMenu(M_Help_Draw, M_Help_Key);
 }
 
 /*
@@ -3964,6 +4040,10 @@ void M_Init (void)
 	Cmd_AddCommand ("menu_options", M_Menu_Options_f);
 		Cmd_AddCommand ("menu_keys", M_Menu_Keys_f);
 	Cmd_AddCommand ("menu_quit", M_Menu_Quit_f);
+	
+	//welcome add cmd
+	Cmd_AddCommand ("menu_welcome", M_Welcome_f);
+
 }
 
 

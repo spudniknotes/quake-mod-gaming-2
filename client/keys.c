@@ -816,6 +816,12 @@ void Key_Event (int key, qboolean down, unsigned time)
 		return;
 	}
 
+	if (down && key == 'h' && cls.key_dest != key_console && cls.key_dest != key_message)
+	{
+		M_Help_f();
+		return;
+	}
+
 	// track if any key is down for BUTTON_ANY
 	keydown[key] = down;
 	if (down)
