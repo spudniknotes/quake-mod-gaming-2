@@ -518,6 +518,9 @@ void CL_Download_f (void);
 extern	int			gun_frame;
 extern	struct model_s	*gun_model;
 
+//punch
+extern int p_end;
+
 void V_Init (void);
 void V_RenderView( float stereo_separation );
 void V_AddEntity (entity_t *ent);

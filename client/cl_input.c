@@ -61,8 +61,10 @@ kbutton_t	in_strafe, in_speed, in_use, in_attack;
 kbutton_t	in_up, in_down;
 kbutton_t	in_dash;
 kbutton_t	in_punch;
+kbutton_t	in_altattack;
 
 int			in_impulse;
+int			p_end = 0;
 
 
 void KeyDown (kbutton_t *b)
@@ -171,6 +173,10 @@ void IN_StrafeUp(void) {KeyUp(&in_strafe);}
 
 void IN_AttackDown(void) {KeyDown(&in_attack);}
 void IN_AttackUp(void) {KeyUp(&in_attack);}
+
+//alt
+void IN_AltAttackDown(void) { KeyDown(&in_altattack); }
+void IN_AltAttackUp(void) { KeyUp(&in_altattack); }
 
 void IN_UseDown (void) {KeyDown(&in_use);}
 void IN_UseUp (void) {KeyUp(&in_use);}
@@ -346,6 +352,12 @@ void CL_FinishMove (usercmd_t *cmd)
 	if ( in_attack.state & 3 )
 		cmd->buttons |= BUTTON_ATTACK;
 	in_attack.state &= ~2;
+
+	//alt attack
+	if (in_altattack.state & 1)
+		cmd->buttons |= BUTTON_ALT_ATTACK;
+	in_altattack.state &= ~2;
+	in_altattack.state &= ~4;
 	
 	if (in_use.state & 3)
 		cmd->buttons |= BUTTON_USE;
@@ -353,7 +365,10 @@ void CL_FinishMove (usercmd_t *cmd)
 
 	//Punch
 	if (in_punch.state & 2)
+	{
 		cmd->buttons |= BUTTON_PUNCH;
+		p_end = cl.time + 250;
+	}
 	in_punch.state &= ~2;
 
 	if (anykeydown && cls.key_dest == key_game)
@@ -461,6 +476,8 @@ void CL_InitInput (void)
 	Cmd_AddCommand ("-dash", IN_DashUp);
 	Cmd_AddCommand("+punch", IN_PunchDown);
 	Cmd_AddCommand("-punch", IN_PunchUp);
+	Cmd_AddCommand("+altattack", IN_AltAttackDown);
+	Cmd_AddCommand("-altattack", IN_AltAttackUp);
 
 	cl_nodelta = Cvar_Get ("cl_nodelta", "0", 0);
 }

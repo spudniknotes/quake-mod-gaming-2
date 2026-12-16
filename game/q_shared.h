@@ -501,6 +501,7 @@ typedef struct
 // button bits
 //
 #define	BUTTON_ATTACK		1
+#define BUTTON_ALT_ATTACK	16
 #define	BUTTON_USE			2
 #define BUTTON_PUNCH		8
 #define	BUTTON_ANY			128			// any key whatsoever
@@ -1010,6 +1011,7 @@ typedef enum
 #define	STAT_FLASHES			15		// cleared each frame, 1 = health, 2 = armor
 #define STAT_CHASE				16
 #define STAT_SPECTATOR			17
+#define STAT_PUNCH				18
 
 #define	MAX_STATS				32
 

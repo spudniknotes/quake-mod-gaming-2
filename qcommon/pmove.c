@@ -350,7 +350,7 @@ void PM_Friction (void)
 	float	drop;
 	
 	vel = pml.velocity;
-	
+
 	speed = sqrt(vel[0]*vel[0] +vel[1]*vel[1] + vel[2]*vel[2]);
 	if (speed < 1)
 	{
@@ -1340,8 +1340,12 @@ void Pmove (pmove_t *pmove)
 		if (pm->cmd.buttons & 4)
 		{
 			float ddir;
+			qboolean has_input;
 
 			ddir = pm->viewangles[YAW];
+
+			has_input = (pm->cmd.forwardmove != 0 ||
+				pm->cmd.sidemove != 0);
 
 			if (pm->cmd.forwardmove < 0)
 				ddir += 180;
@@ -1369,6 +1373,9 @@ void Pmove (pmove_t *pmove)
 
 			pml.velocity[0] = cos(ddir) * 700;
 			pml.velocity[1] = sin(ddir) * 700;
+
+			pm->cmd.forwardmove = 0;
+			pm->cmd.sidemove = 0;
 		}
 
 		if (pm->waterlevel >= 2)

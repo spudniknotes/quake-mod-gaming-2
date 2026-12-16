@@ -199,9 +199,9 @@ C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_turret.c(278,98): warn
   g_utils.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_utils.c(396,9): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_weapon.c
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(334,9): warning C4101: 'dirk': unreferenced local variable
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(333,6): warning C4101: 'i': unreferenced local variable
-C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(495,68): warning C4100: 'plane': unreferenced formal parameter
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(348,9): warning C4101: 'dirk': unreferenced local variable
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(347,6): warning C4101: 'i': unreferenced local variable
+C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\g_weapon.c(509,68): warning C4100: 'plane': unreferenced formal parameter
   m_actor.c
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\m_actor.c(230,65): warning C4100: 'damage': unreferenced formal parameter
 C:\Users\Lemon\Documents\GitHub\quake-mod-gaming-2\game\m_actor.c(230,55): warning C4100: 'kick': unreferenced formal parameter

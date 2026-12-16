@@ -1699,6 +1699,12 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 	client->buttons = ucmd->buttons;
 	client->latched_buttons |= client->buttons & ~client->oldbuttons;
 
+	//alt fire button release check
+	if ((client->oldbuttons & BUTTON_ALT_ATTACK) && !(client->buttons & BUTTON_ALT_ATTACK))
+	{
+		client->latched_buttons |= BUTTON_ALT_ATTACK;
+	}
+
 	// save light level the player is standing on for
 	// monster sighting AI
 	ent->light_level = ucmd->lightlevel;

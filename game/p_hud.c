@@ -520,6 +520,14 @@ void G_SetStats (edict_t *ent)
 		ent->client->ps.stats[STAT_HELPICON] = 0;
 
 	ent->client->ps.stats[STAT_SPECTATOR] = 0;
+
+	//punch indicator transfering from client to dll timer mann this is so annying man man
+	if (level.time < ent->client->punch_hit)
+		ent->client->ps.stats[STAT_PUNCH] = 2;
+	else if (level.time < ent->client->next_punch)
+		ent->client->ps.stats[STAT_PUNCH] = 1;
+	else
+		ent->client->ps.stats[STAT_PUNCH] = 0;
 }
 
 /*

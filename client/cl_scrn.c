@@ -1256,6 +1256,49 @@ void SCR_DrawLayout (void)
 
 //=======================================================
 
+//punch indicator
+void SCR_DrawPunch(void)
+{
+	int x, y;
+	int w, h;
+	int th;
+	int color;
+
+	x = viddef.width * 0.18;
+	y = viddef.height * 0.675;
+	w = viddef.width * 0.15;
+	h = viddef.height * 0.26;
+
+	if (!cl.frame.playerstate.stats[STAT_PUNCH] == 1)
+		color = 15;
+	else
+		color = 8;
+
+	SCR_AddDirtyPoint(x, y);
+	SCR_AddDirtyPoint(x + w, y + h);
+
+	re.DrawFill(x, y, w, h, color);
+
+	w = 40;
+	h = 40;
+	th = 2;
+
+	if (cl.frame.playerstate.stats[STAT_PUNCH] != 2)
+		return;
+
+	x = viddef.width / 2 - w / 2;
+	y = viddef.height / 2 - h / 2;
+
+	SCR_AddDirtyPoint(x, y);
+	SCR_AddDirtyPoint(x + w, y + h);
+
+	re.DrawFill(x, y, w, th, 15);
+	re.DrawFill(x, y + h - th, w, th, 15);
+	re.DrawFill(x, y, th, h, 15);
+	re.DrawFill(x + w - th, y, th, h, 15);
+
+}
+
 /*
 ==================
 SCR_UpdateScreen
@@ -1378,6 +1421,8 @@ void SCR_UpdateScreen (void)
 				SCR_DrawLayout ();
 			if (cl.frame.playerstate.stats[STAT_LAYOUTS] & 2)
 				CL_DrawInventory ();
+
+			SCR_DrawPunch();
 
 			SCR_DrawNet ();
 			SCR_CheckDrawCenterString ();

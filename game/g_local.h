@@ -904,6 +904,11 @@ struct gclient_s
 
 	gitem_t		*newweapon;
 
+	float next_shotgun_alt;
+
+	float next_punch;
+	float punch_hit;
+
 	// sum up damage over an entire frame, so
 	// shotgun blasts give a single big kick
 	int			damage_armor;		// damage absorbed by armor

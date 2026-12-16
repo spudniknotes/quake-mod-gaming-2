@@ -132,6 +132,11 @@ void fire_fist(edict_t *self)
 	vec3_t end;
 	vec3_t forward;
 
+	if (level.time < self->client->next_punch)
+		return;
+
+	self->client->next_punch = level.time + 0.7;
+
 	AngleVectors(self->client->v_angle, forward, NULL, NULL);
 	VectorCopy(self->s.origin, start);
 	VectorNormalize(forward);
@@ -140,10 +145,19 @@ void fire_fist(edict_t *self)
 
 	tr = gi.trace(start, NULL, NULL, end, self, MASK_SHOT);
 	
-	if ((tr.ent != self) && (tr.ent->takedamage)) 
+	if (tr.ent != self && tr.ent->takedamage) 
 	{
 		T_Damage(tr.ent, self, self, forward, tr.endpos, tr.plane.normal, 50, 100, 0, MOD_HIT);
+
+		self->client->punch_hit = level.time + 0.2;
+
+		self->health += 20;
+
+		if (self->health > self->max_health)
+			self->health = self->max_health;
 	}
+
+
 }
 
 
