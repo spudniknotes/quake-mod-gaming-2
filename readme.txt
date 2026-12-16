@@ -9,5 +9,11 @@ Ultrakill mod
 
 Adding in weapons and movement abilities from ultrakill
 
+shotgun has an altfire that throws out a grenade like the core eject
+
+punching has health steal
+
+press H for help screen
 F to punch or bind with - bind [key] "+punch"
 weapons have an alternate attack - bind [key] "+altattack"
+dash - bind [key] "+dash"
