@@ -5,9 +5,9 @@ launch option +set game [modname] to launch the mod
 the modname can be whatever the folder name is
 
 
-
 Ultrakill mod
 
 Adding in weapons and movement abilities from ultrakill
 
-F to punch
+F to punch or bind with - bind [key] "+punch"
+weapons have an alternate attack - bind [key] "+altattack"
